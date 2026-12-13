@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#21152f">
+  <meta name="description" content="A birthday surprise made with love for Eshal.">
+  <title>For My Favourite Person ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#21152f;--pink:#ff9bc5;--light-pink:#ffd0e5;--purple:#b99aff;--glass:rgba(255,255,255,.09);--border:rgba(255,255,255,.17);--white:#fff7fc;--muted:#d8c8df}
+    *{box-sizing:border-box;margin:0;padding:0}
+    [hidden]{display:none!important}
+    html{scroll-behavior:smooth}
+    body{min-height:100vh;color:var(--white);font-family:"DM Sans",sans-serif;background:radial-gradient(circle at 15% 15%,#65365f 0,transparent 35%),radial-gradient(circle at 85% 80%,#49316f 0,transparent 38%),linear-gradient(145deg,#170f24,#30203f 55%,#21152f);overflow-x:hidden}
+    button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--light-pink);outline-offset:4px}
+    #particles{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+    .particle{position:absolute;bottom:-30px;color:var(--pink);opacity:.5;animation:floatUp linear forwards;pointer-events:none}
+    @keyframes floatUp{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+    .page{position:relative;z-index:1;width:100%;min-height:100vh;padding:35px 16px 45px;display:flex;flex-direction:column;align-items:center}
+    .glass{background:var(--glass);border:1px solid var(--border);border-radius:24px;box-shadow:0 15px 50px rgba(0,0,0,.2);backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px)}
+    .script{font-family:"Great Vibes",cursive;color:var(--pink);font-weight:400}.serif{font-family:"Playfair Display",serif}
+    .eyebrow{color:var(--light-pink);font-size:11px;letter-spacing:3px;text-transform:uppercase}
+    .section-title{font-family:"Playfair Display",serif;font-size:clamp(25px,6vw,36px);text-align:center;margin-bottom:12px}
+    .section-subtitle{color:var(--muted);text-align:center;font-size:13px;line-height:1.7;margin-bottom:24px}
+    .primary-btn{border:none;border-radius:30px;padding:13px 23px;color:#351d36;font-weight:700;background:linear-gradient(110deg,#ffb5d4,#d8b8ff);box-shadow:0 7px 22px rgba(255,155,197,.2);transition:transform .2s,box-shadow .2s}
+    .primary-btn:hover{box-shadow:0 9px 27px rgba(255,155,197,.3)}.primary-btn:active{transform:scale(.97)}
+    .primary-btn:disabled{opacity:.65;cursor:not-allowed}
+    .secondary-btn{border:1px solid var(--border);color:var(--white);background:rgba(255,255,255,.07);border-radius:25px;padding:11px 18px}
+    #home{width:100%;max-width:440px;min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+    .heart-logo{font-size:48px;margin-bottom:15px;animation:heartbeat 1.8s infinite}
+    @keyframes heartbeat{50%{transform:scale(1.13)}}
+    .home-title{font-size:clamp(39px,10vw,57px);line-height:1.2;margin:10px 0 12px}
+    .home-description{max-width:310px;color:var(--muted);line-height:1.7;font-size:14px;margin-bottom:28px}
+    .password-card{width:100%;padding:25px 20px}.password-card p{color:var(--muted);font-size:13px;margin-bottom:15px}
+    #passwordInput{width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:13px;background:rgba(0,0,0,.17);color:white;text-align:center;margin-bottom:14px}
+    #passwordInput::placeholder{color:#bbaabd}#passwordError{color:#ffb3c1;font-size:12px;margin-top:12px;min-height:17px}
+    #surprise{width:100%;max-width:750px;display:flex;flex-direction:column;gap:28px}
+    .hero{text-align:center;padding:30px 10px 15px}.hero-title{font-size:clamp(48px,12vw,78px);line-height:1.2;margin:10px 0}
+    .hero-description{color:var(--muted);font-size:14px;line-height:1.8}
+    .countdown-card{padding:20px;text-align:center;margin-top:22px}
+    .countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+    .countdown-unit{padding:12px 5px;background:rgba(255,255,255,.07);border-radius:13px}
+    .countdown-unit strong{display:block;font-size:25px;color:var(--pink)}.countdown-unit span{font-size:10px;color:var(--muted);letter-spacing:1px}
+    .content-section{padding:25px 20px;scroll-margin-top:20px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .photo-card{border:1px solid var(--border);border-radius:15px;overflow:hidden;background:rgba(255,255,255,.08);padding:7px;text-align:center;transition:transform .25s;color:var(--white)}
+    .photo-card:active{transform:scale(.97)}.photo-card img{display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;background:linear-gradient(135deg,#563d67,#a25b83)}
+    .photo-card p{font-family:"Playfair Display",serif;font-size:13px;padding:10px 4px 5px;color:var(--light-pink)}
+    .photo-note{color:var(--muted);font-size:11px;text-align:center;margin-top:15px}
+    #lightbox{position:fixed;inset:0;z-index:20;background:rgba(10,5,15,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;padding:55px 20px 20px}
+    #lightbox img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:14px}
+    #lightboxCaption{color:var(--light-pink);text-align:center;font-family:"Playfair Display",serif;font-size:15px}
+    #closeLightbox{position:absolute;top:15px;right:20px;background:none;border:none;color:white;font-size:34px;padding:5px 10px}
+    .letter-envelope{width:min(100%,360px);margin:10px auto 0;padding:24px 15px;text-align:center;border:1px solid rgba(255,190,220,.3);border-radius:18px;background:linear-gradient(140deg,rgba(255,160,205,.17),rgba(185,154,255,.13))}
+    .envelope-icon{font-size:62px;margin-bottom:10px;display:block}
+    #letterContent{margin-top:20px;padding:22px 18px;border-radius:16px;background:rgba(255,255,255,.07);color:#f8eaf5;line-height:2;font-size:14px;text-align:left;animation:reveal .8s ease}
+    @keyframes reveal{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+    .cake-area{text-align:center;padding:20px 0 5px}.cake{position:relative;width:210px;height:170px;margin:35px auto 25px}
+    .cake-base{position:absolute;bottom:0;left:10px;width:190px;height:83px;background:linear-gradient(180deg,#ffb2d1,#e66caa);border-radius:15px 15px 20px 20px;box-shadow:inset 0 -10px rgba(151,52,111,.18)}
+    .cake-base:before{content:"";position:absolute;top:-12px;left:0;width:100%;height:28px;background:#ffe1ed;border-radius:50%}
+    .cake-top{position:absolute;bottom:72px;left:29px;width:152px;height:45px;border-radius:50%;background:#ffdfeb;border:4px solid #ffc0db}
+    .candle{position:absolute;bottom:112px;width:10px;height:43px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 5px,#b99aff 5px 10px);z-index:2}
+    .candle:nth-child(1){left:65px}.candle:nth-child(2){left:100px}.candle:nth-child(3){left:135px}
+    .flame{position:absolute;width:13px;height:19px;top:-20px;left:-2px;border-radius:50% 50% 45% 45%;background:linear-gradient(#fff4a8,#ff8c42);box-shadow:0 0 17px #ffae52;animation:flicker .6s infinite alternate}
+    @keyframes flicker{to{transform:scale(.8) rotate(5deg)}}
+    .cake-message{color:var(--light-pink);margin-bottom:15px;font-family:"Playfair Display",serif;font-size:17px;line-height:1.6}
+    .reasons-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .reason-card{min-height:110px;padding:16px 12px;border:1px solid var(--border);border-radius:15px;background:rgba(255,255,255,.055);color:white;text-align:center;transition:background .25s,transform .25s}
+    .reason-card:active{transform:scale(.96)}.reason-card[aria-expanded=true]{background:rgba(255,155,197,.15)}
+    .reason-card .number{display:block;color:var(--pink);font-size:21px;margin-bottom:9px}
+    .reason-card .reason-text{display:block;font-size:12px;color:var(--muted);line-height:1.6}
+    .sad-card{text-align:center;padding:28px 20px;background:linear-gradient(145deg,rgba(255,155,197,.12),rgba(185,154,255,.12));border-radius:18px}
+    .sad-heart{font-size:42px;margin-bottom:14px}#sadMessageContent{color:#f7e6f2;line-height:2;font-size:14px;margin-top:18px;text-align:left;padding:18px;background:rgba(0,0,0,.13);border-radius:15px}
+    .footer{text-align:center;padding:15px 5px 35px;color:var(--muted);font-size:12px;line-height:2}.footer .script{font-size:35px}
+    .confetti{position:fixed;z-index:30;top:-15px;width:9px;height:13px;pointer-events:none;animation:confettiFall 3.5s linear forwards}
+    @keyframes confettiFall{to{transform:translateY(110vh) rotate(800deg);opacity:0}}
+    @media(min-width:600px){.gallery-grid{grid-template-columns:repeat(3,1fr)}.photo-card img{height:190px}}
+    @media(max-width:360px){.countdown-unit strong{font-size:21px}.content-section{padding:21px 14px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div id="particles" aria-hidden="true"></div>
+  <!-- Keep audio.mp3 in the same folder as index.html -->
+  <audio id="bgMusic" loop preload="metadata"><source src="./audio.mp3" type="audio/mpeg"></audio>
+  <main class="page">
+    <section id="home">
+      <div class="heart-logo" aria-hidden="true">❤️</div>
+      <p class="eyebrow">A little surprise made with love</p>
+      <h1 class="script home-title">For My Favourite Person</h1>
+      <p class="home-description">I made something special for someone who makes my world a little more beautiful. Enter the secret password to open it.</p>
+      <form id="passwordForm" class="password-card glass">
+        <p>Only one special person knows the password...</p>
+        <input id="passwordInput" type="password" placeholder="Enter your secret password" autocomplete="off" aria-label="Secret password" required>
+        <button class="primary-btn" type="submit">Open Your Surprise ❤️</button>
+        <div id="passwordError" role="alert" aria-live="polite"></div>
+      </form>
+    </section>
+    <section id="surprise" hidden aria-hidden="true">
+      <header class="hero">
+        <p class="eyebrow">A special day for a special soul</p>
+        <h1 class="script hero-title" id="birthdayHeading" tabindex="-1">Happy Birthday!</h1>
+        <h2 class="serif" style="font-size:24px;color:#ffe0ef;">ESHAL ❤️</h2>
+        <p class="hero-description" style="margin-top:14px;">Today is all about you.<br>You deserve every beautiful thing this world has to offer.</p>
+        <div class="countdown-card glass">
+          <p class="eyebrow" id="countdownTitle">COUNTING DOWN TO YOUR DAY</p>
+          <div class="countdown-grid" id="countdown">
+            <div class="countdown-unit"><strong id="days">00</strong><span>DAYS</span></div>
+            <div class="countdown-unit"><strong id="hours">00</strong><span>HOURS</span></div>
+            <div class="countdown-unit"><strong id="minutes">00</strong><span>MINUTES</span></div>
+            <div class="countdown-unit"><strong id="seconds">00</strong><span>SECONDS</span></div>
+          </div>
+          <p id="countdownMessage" class="script" style="font-size:30px;margin-top:12px;" hidden>Your special day is here! ❤️</p>
+        </div>
+      </header>
+      <section class="content-section glass" id="memories">
+        <p class="eyebrow" style="text-align:center;">Little moments, big memories</p>
+        <h2 class="section-title">Our Beautiful Memories</h2>
+        <p class="section-subtitle">Every picture holds a little piece of a memory worth keeping.</p>
+        <div class="gallery-grid">
+          <button class="photo-card" type="button" data-caption="A memory I'll always treasure ❤️"><img src="./photo1.jpg" alt="Our memory one" loading="lazy"><p>falling more for you 🫠</p></button>
+          <button class="photo-card" type="button" data-caption="Some moments stay forever."><img src="./photo2.jpg" alt="Our memory two" loading="lazy"><p>my moon</p></button>
+          <button class="photo-card" type="button" data-caption="You make ordinary days special."><img src="./photo3.jpg" alt="Our memory three" loading="lazy"><p>My favourite moments</p></button>
+          <button class="photo-card" type="button" data-caption="A memory worth smiling about."><img src="./photo4.jpg" alt="Our memory four" loading="lazy"><p>the beautiful girl</p></button>
+          <button class="photo-card" type="button" data-caption="Some memories never fade."><img src="./photo5.jpg" alt="Our memory five" loading="lazy"><p>just wanna a hug ❤️</p></button>
+          <button class="photo-card" type="button" data-caption="And many more memories to come..."><img src="./photo6.jpg" alt="Our memory six" loading="lazy"><p>my fav person</p></button>
+        </div>
+        <p class="photo-note">Tap any picture to see it larger.</p>
+      </section>
+      <div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo preview">
+        <button id="closeLightbox" type="button" aria-label="Close photo preview">×</button>
+        <img id="lightboxImage" src="" alt=""><p id="lightboxCaption"></p>
+      </div>
+      <section class="content-section glass" id="loveLetter">
+        <p class="eyebrow" style="text-align:center;">Something from my heart</p><h2 class="section-title">A Letter For You</h2>
+        <p class="section-subtitle">There's something I've wanted you to read...</p>
+        <div class="letter-envelope">
+          <span class="envelope-icon" aria-hidden="true">💌</span>
+          <p class="script" style="font-size:32px;margin-bottom:15px;">To My Favourite Person</p>
+          <button class="primary-btn" id="openLetter" type="button" aria-expanded="false" aria-controls="letterContent">Open Your Letter</button>
+        </div>
+        <div id="letterContent" hidden>
+          <p class="script" style="font-size:32px;margin-bottom:10px;">My Dear Eshal,</p>
+          Happy Birthday to someone who means more than words can explain. ❤️<br><br>
+          I don't know if I'll ever find the perfect words to describe how special you are. But I hope you always remember that your smile matters, your happiness matters, and you deserve to be loved, respected, and appreciated.<br><br>
+          I hope this new chapter of your life brings you endless happiness, beautiful opportunities, peaceful days, and countless reasons to smile.<br><br>
+          Never stop being the wonderful person you are. Keep dreaming, keep smiling, and never forget how special you are.<br><br>
+          <span class="script" style="font-size:31px;color:var(--pink);">With lots of love,</span><br>Someone who made this just for you. ❤️
+        </div>
+      </section>
+      <section class="content-section glass" id="birthdayCake">
+        <p class="eyebrow" style="text-align:center;">Make a wish</p><h2 class="section-title">Your Birthday Cake</h2>
+        <p class="section-subtitle">Three little candles. One beautiful birthday wish.</p>
+        <div class="cake-area">
+          <div class="cake" id="cake" aria-label="Birthday cake with three lit candles">
+            <div class="candle"><span class="flame"></span></div><div class="candle"><span class="flame"></span></div><div class="candle"><span class="flame"></span></div><div class="cake-top"></div><div class="cake-base"></div>
+          </div>
+          <p class="cake-message" id="cakeMessage" aria-live="polite">Close your eyes and make a beautiful wish.</p>
+          <button class="primary-btn" id="blowCandles" type="button">Blow Out The Candles ✨</button>
+        </div>
+      </section>
+      <section class="content-section glass" id="reasons">
+        <p class="eyebrow" style="text-align:center;">A little reminder</p><h2 class="section-title">10 Reasons You're Special</h2>
+        <p class="section-subtitle">Tap each card. Every reason is a little reminder of how wonderful you are.</p>
+        <div class="reasons-grid">
+          <button class="reason-card" type="button" data-reason="you are the one who cares about me a lot." aria-expanded="false"><span class="number">01 ❤️</span><span class="reason-text">Tap to discover</span></button>
+          <button class="reason-card" type="button" data-reason="not just Bcz i love , Bcz you really so special." aria-expanded="false"><span class="number">02 ❤️</span><span class="reason-text">Tap to discover</span></button>
+          <button class="reason-card" type="button" data-reason="Your kindness is something truly beautiful." aria-expanded="false"><span class="number">03 ❤️</span><span class="reason-text">Tap to discover</span></button>
+          <button class="reason-card" type="button" data-reason="You are unique! just like the moom , obviously moon is your part  ." aria-expanded="false"><span class="number">04 ❤️</span><span class="reason-text">Tap to discover</span></button>
+          <button class="reason-card" type="button" data-reason="In such a way you are careless about yourself i just want to care you a bit more ." aria-expanded="false"><span class="number">05 ❤️</span><span class="reason-text">Tap to discover</span></button>
+          <button class="reason-card" type="button" data-reason="You deserve every bit of happiness that comes your way." aria-expanded="false"><span class="number">06 ❤️</span><span class="reason-text">Tap to discover</span></button>
+          <button class="reason-card" type="button" data-reason="You make memories feel even more meaningful." aria-expanded="false"><span class="number">07 ❤️</span><span class="reason-text">Tap to discover</span></button>
+          <button class="reason-card" type="button" data-reason="Your dreams deserve to become reality." aria-expanded="false"><span class="number">08 ❤️</span><span class="reason-text">Tap to discover</span></button>
+          <button class="reason-card" type="button" data-reason="and yeah! you are my world , i just want in my life is you my cutie ." aria-expanded="false"><span class="number">09 ❤️</span><span class="reason-text">Tap to discover</span></button>
+          <button class="reason-card" type="button" data-reason="Simply because being yourself is already more than enough." aria-expanded="false"><span class="number">10 ❤️</span><span class="reason-text">Tap to discover</span></button>
+        </div>
+        <p class="script" style="font-size:30px;text-align:center;margin-top:22px;">And I could write a thousand more...</p>
+      </section>
+      <section class="content-section glass" id="sadDay">
+        <div class="sad-card">
+          <div class="sad-heart" aria-hidden="true">🫶</div><p class="eyebrow">A little message for difficult days</p><h2 class="section-title">If You Ever Feel Sad...</h2>
+          <p class="section-subtitle" style="margin-bottom:20px;">Save this little corner of the website for a day when you need it.</p>
+          <button class="primary-btn" id="showSadMessage" type="button" aria-expanded="false" aria-controls="sadMessageContent">Read This When You're Sad ❤️</button>
+          <div id="sadMessageContent" hidden><p>
+            achha mamma..... ❤️<br><br>
+            agar aap yeh massage padh rhe ho to shyd aaj bhi aap sad ho or shyd kuchh apne-pan ki zarurat hai apko.<br><br>
+            First, take a deep breath. You don't have to figure everything out today. It's okay to have bad days. but dont cry bcz i hate when I cant hug you when you feel low. It's okay to take a break.<br><br>
+            Please don't ever think that one difficult day defines your worth. You are important, your feelings matter, and you deserve kindness — especially from yourself.<br><br>
+            I hope you find a reason to smile again soon. and if you still feel unloved just tell me ywr.... i will try my best to make you smile.<br><br>
+            <span class="script" style="font-size:29px;color:var(--pink);">You are special. Never forget that. ❤️</span>
+          </p></div>
+        </div>
+      </section>
+      <footer class="footer"><p class="script">Made with love, just for you.</p><p>Happy Birthday, Eshal ❤️</p><p>May your smile never fade.</p><p style="margin-top:15px;opacity:.65;">Forever a special person.</p></footer>
+    </section>
+  </main>
+  <script>
+    "use strict";
+    const CONFIG={password:"eshal",birthday:new Date(2026,11,14,0,0,0),particleInterval:650,maxParticles:35,maxConfetti:240};
+    const elements={
+      home:document.getElementById("home"),surprise:document.getElementById("surprise"),
+      passwordForm:document.getElementById("passwordForm"),passwordInput:document.getElementById("passwordInput"),passwordError:document.getElementById("passwordError"),
+      audio:document.getElementById("bgMusic"),birthdayHeading:document.getElementById("birthdayHeading"),
+      countdownTitle:document.getElementById("countdownTitle"),countdown:document.getElementById("countdown"),countdownMessage:document.getElementById("countdownMessage"),
+      days:document.getElementById("days"),hours:document.getElementById("hours"),minutes:document.getElementById("minutes"),seconds:document.getElementById("seconds"),
+      particles:document.getElementById("particles"),lightbox:document.getElementById("lightbox"),lightboxImage:document.getElementById("lightboxImage"),
+      lightboxCaption:document.getElementById("lightboxCaption"),closeLightbox:document.getElementById("closeLightbox"),
+      letterButton:document.getElementById("openLetter"),letterContent:document.getElementById("letterContent"),
+      blowCandles:document.getElementById("blowCandles"),cakeMessage:document.getElementById("cakeMessage"),
+      showSadMessage:document.getElementById("showSadMessage"),sadMessageContent:document.getElementById("sadMessageContent")
+    };
+    const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+    let hasUnlocked=false,candlesBlown=false,particleTimer=null,countdownTimer=null,lastFocusedPhoto=null;
+
+    function isPasswordCorrect(value){return value.trim().toLowerCase()===CONFIG.password.toLowerCase()}
+    function startBackgroundMusic(){
+      try{const playPromise=elements.audio.play();if(playPromise&&typeof playPromise.catch==="function"){playPromise.catch(error=>console.warn("Music could not autoplay. Check the audio file and browser policy.",error))}}
+      catch(error){console.warn("Music playback failed:",error)}
+    }
+    elements.audio.addEventListener("error",()=>console.error("Could not load ./audio.mp3. Check its filename and location."));
+    function openSurprise(){
+      elements.home.hidden=true;elements.surprise.hidden=false;elements.surprise.setAttribute("aria-hidden","false");
+      elements.birthdayHeading.focus({preventScroll:true});startParticles();launchConfetti();updateCountdown();
+    }
+    elements.passwordForm.addEventListener("submit",event=>{
+      event.preventDefault();if(hasUnlocked)return;
+      if(!isPasswordCorrect(elements.passwordInput.value)){
+        elements.passwordError.textContent="That's not the right password. Try again ❤️";
+        elements.passwordInput.setAttribute("aria-invalid","true");elements.passwordInput.focus();return;
+      }
+      hasUnlocked=true;elements.passwordError.textContent="";elements.passwordInput.removeAttribute("aria-invalid");
+      startBackgroundMusic();openSurprise();
+    });
+    elements.passwordInput.addEventListener("input",()=>{elements.passwordError.textContent="";elements.passwordInput.removeAttribute("aria-invalid")});
+
+    function updateCountdown(){
+      const remaining=CONFIG.birthday.getTime()-Date.now();
+      if(remaining<=0){
+        elements.countdownTitle.textContent="TODAY IS YOUR SPECIAL DAY!";elements.countdown.hidden=true;elements.countdownMessage.hidden=false;
+        if(countdownTimer!==null){clearInterval(countdownTimer);countdownTimer=null}return;
+      }
+      const totalSeconds=Math.floor(remaining/1000),days=Math.floor(totalSeconds/86400),hours=Math.floor((totalSeconds%86400)/3600),
+        minutes=Math.floor((totalSeconds%3600)/60),seconds=totalSeconds%60;
+      elements.days.textContent=String(days).padStart(2,"0");elements.hours.textContent=String(hours).padStart(2,"0");
+      elements.minutes.textContent=String(minutes).padStart(2,"0");elements.seconds.textContent=String(seconds).padStart(2,"0");
+    }
+    updateCountdown();if(Date.now()<CONFIG.birthday.getTime())countdownTimer=setInterval(updateCountdown,1000);
+
+    function createParticle(){
+      if(elements.particles.childElementCount>=CONFIG.maxParticles||!hasUnlocked||document.hidden)return;
+      const particle=document.createElement("span");particle.className="particle";particle.textContent=Math.random()>.5?"♥":"♡";
+      particle.style.left=Math.random()*100+"%";particle.style.fontSize=12+Math.random()*17+"px";
+      particle.style.animationDuration=7+Math.random()*7+"s";elements.particles.appendChild(particle);
+      particle.addEventListener("animationend",()=>particle.remove(),{once:true});
+    }
+    function startParticles(){
+      if(reducedMotion.matches||document.hidden||particleTimer!==null)return;
+      particleTimer=setInterval(createParticle,CONFIG.particleInterval);
+    }
+    function stopParticles(){if(particleTimer!==null){clearInterval(particleTimer);particleTimer=null}elements.particles.replaceChildren()}
+    function launchConfetti(){
+      if(reducedMotion.matches)return;
+      const fragment=document.createDocumentFragment(),confettiColors=["#ff9bc5","#b99aff","#ffe1a8","#ffffff","#ff75a9"];
+      for(let i=0;i<CONFIG.maxConfetti;i++){
+        const piece=document.createElement("span");piece.className="confetti";piece.style.left=Math.random()*100+"vw";
+        piece.style.backgroundColor=confettiColors[Math.floor(Math.random()*confettiColors.length)];
+        piece.style.animationDelay=Math.random()*1.5+"s";piece.addEventListener("animationend",()=>piece.remove(),{once:true});fragment.appendChild(piece);
+      }
+      document.body.appendChild(fragment);
+    }
+    function openPhoto(image,caption,trigger){
+      lastFocusedPhoto=trigger;
+      if(image.naturalWidth>0){elements.lightboxImage.src=image.src;elements.lightboxImage.alt=image.alt;elements.lightboxImage.hidden=false}
+      else{elements.lightboxImage.removeAttribute("src");elements.lightboxImage.hidden=true}
+      elements.lightboxCaption.textContent=caption;elements.lightbox.hidden=false;elements.closeLightbox.focus();
+    }
+    function closePhoto(){
+      elements.lightbox.hidden=true;elements.lightboxImage.removeAttribute("src");elements.lightboxImage.hidden=false;
+      if(lastFocusedPhoto){lastFocusedPhoto.focus();lastFocusedPhoto=null}
+    }
+    document.querySelectorAll(".photo-card").forEach(card=>{
+      const image=card.querySelector("img");
+      image.addEventListener("error",()=>{image.alt="Photo not found. Check the image filename.";card.dataset.imageMissing="true"});
+      card.addEventListener("click",()=>openPhoto(image,card.dataset.caption||image.alt,card));
+    });
+    elements.closeLightbox.addEventListener("click",closePhoto);
+    elements.lightbox.addEventListener("click",event=>{if(event.target===elements.lightbox)closePhoto()});
+    document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!elements.lightbox.hidden)closePhoto()});
+
+    elements.letterButton.addEventListener("click",()=>{
+      const isOpen=!elements.letterContent.hidden;elements.letterContent.hidden=isOpen;
+      elements.letterButton.setAttribute("aria-expanded",String(!isOpen));
+      elements.letterButton.textContent=isOpen?"Open Your Letter":"Close Your Letter ❤️";
+    });
+    elements.blowCandles.addEventListener("click",()=>{
+      if(candlesBlown)return;candlesBlown=true;document.querySelectorAll(".flame").forEach(flame=>{flame.hidden=true});
+      elements.cakeMessage.textContent="Your wish is on its way to the universe! ✨❤️";
+      elements.blowCandles.textContent="Wish Made! ❤️";elements.blowCandles.disabled=true;launchConfetti();
+    });
+    document.querySelectorAll(".reason-card").forEach(card=>{
+      card.addEventListener("click",()=>{
+        const text=card.querySelector(".reason-text"),reason=card.dataset.reason,isRevealed=card.getAttribute("aria-expanded")==="true";
+        if(isRevealed){text.textContent="Tap to discover";card.setAttribute("aria-expanded","false")}
+        else{text.textContent=reason;card.setAttribute("aria-expanded","true")}
+      });
+    });
+    elements.showSadMessage.addEventListener("click",()=>{
+      const isOpen=!elements.sadMessageContent.hidden;elements.sadMessageContent.hidden=isOpen;
+      elements.showSadMessage.setAttribute("aria-expanded",String(!isOpen));
+      elements.showSadMessage.textContent=isOpen?"Read This When You're Sad ❤️":"Sending You A Hug 🫶";
+    });
+    document.addEventListener("visibilitychange",()=>{
+      if(document.hidden)stopParticles();else{updateCountdown();if(hasUnlocked)startParticles()}
+    });
+    function handleMotionPreferenceChange(){
+      if(reducedMotion.matches)stopParticles();else if(hasUnlocked&&!document.hidden)startParticles();
+    }
+    if(typeof reducedMotion.addEventListener==="function")reducedMotion.addEventListener("change",handleMotionPreferenceChange);
+    else if(typeof reducedMotion.addListener==="function")reducedMotion.addListener(handleMotionPreferenceChange);
+  </script>
+</body>
+</html>
